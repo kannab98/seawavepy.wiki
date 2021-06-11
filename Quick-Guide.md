@@ -3,7 +3,19 @@
 
 Welcome to the SeaWavePy wiki!
 # Installation 
+To install SeaWavePy just (It's actually not that easy, I forgot to add some dependencies to the installation script) type `pip install git+https://github.com/kannab98/seawavepy.git` in your terminal. 
 
+To upgrade from previous version of SeawavePy type 
+```
+pip uninstall seawavepy
+pip install git+https://github.com/kannab98/seawavepy.git
+```
+or
+```
+pip install git+https://github.com/kannab98/seawavepy.git --upgrade
+```
+
+```
 # Configuration parameters of modeling
 The file [config.toml](https://github.com/kannab98/seawavepy/blob/master/seawave/config.toml) is used to set the simulation parameters.
 Copy the settings file into the current working directory to change the default simulation parameters.
