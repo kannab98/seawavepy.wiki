@@ -52,4 +52,30 @@ Data variables:
 ```
 Вывод соответствует массиву класса [xarray.Dataset](http://xarray.pydata.org/en/stable/user-guide/data-structures.html) и после завершения работы переменная `ds` по умолчанию сохраняется в текущей рабочей директории в файле имя которого определяется значением поля `config['Dataset']['File']` в конфигурационном файле. 
 
-Для построения изображения поверхности можно в
+Для построения изображения поверхности можно воспользоваться минималистичным [скриптом из примеров](examples/plot_surface_img.py) 
+
+```
+import xarray as xr
+import matplotlib.pyplot as plt
+
+srf = xr.open_dataset("test-dataset.nc")
+
+elev = srf["elevations"].values
+X = srf["X"].values
+Y = srf["Y"].values
+
+fig, ax = plt.subplots()
+ax.contourf(X, Y, elev[0], levels=100)
+```
+Однако, полученный файл имеет универсальную структуру и может прочитаться не только питоном, но и многими другими распространенными научными программами такими как Матлаб
+```
+fig = figure(); ax = gca;
+hold on
+file = 'dataset_5_default_1.nc';
+X = ncread(file, 'X');
+Y = ncread(file, 'Y');
+elev = ncread(file, 'elevations');
+
+
+s = surf(X(:,:,1), Y(:,:,1), elev(:,:,1));
+```
