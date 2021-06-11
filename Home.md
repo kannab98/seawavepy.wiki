@@ -6,4 +6,4 @@ Welcome to the SeaWavePy wiki!
 
 # Configure parameters of modeling
 
-Для настройки параметров моделирования используется файл ![config.toml](https://github.com/kannab98/seawavepy/blob/master/seawave/config.toml)
+Для настройки параметров моделирования используется файл [config.toml]: (https://github.com/kannab98/seawavepy/blob/master/seawave/config.toml)
