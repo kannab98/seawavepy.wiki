@@ -71,7 +71,7 @@ ax.contourf(X, Y, elev[0], levels=100)
 ```
 fig = figure(); ax = gca;
 hold on
-file = 'dataset_5_default_1.nc';
+file = 'test-dataset.nc';
 X = ncread(file, 'X');
 Y = ncread(file, 'Y');
 elev = ncread(file, 'elevations');
