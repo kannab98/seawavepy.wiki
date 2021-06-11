@@ -8,7 +8,7 @@ Welcome to the SeaWavePy wiki!
 
 Для настройки параметров моделирования используется файл [config.toml](https://github.com/kannab98/seawavepy/blob/master/seawave/config.toml)
 
-Копируйте файл настроек в текущую рабочую директорию, чтобы изменять задавать собственные параметры моделирования по умолчанию. 
+Скопируйте файл настроек в текущую рабочую директорию, чтобы изменять параметры моделирования по умолчанию. 
 
 ### Change specific fields of config in Python scripts
 В скриптах параметры можно изменять с помощью синтаксиса библиотеки [toml](https://pypi.org/project/toml/)
@@ -50,7 +50,7 @@ Data variables:
     harmonics   (k, phi) float64 4.585e-18 2.747e-18 ... 7.313e-06 7.104e-06
     phases      (k, phi) float64 4.274 5.713 0.1794 3.494 ... 2.259 3.032 3.04
 ```
-Вывод соответствует массиву класса [xarray.Dataset](http://xarray.pydata.org/en/stable/user-guide/data-structures.html) и после завершения работы переменная `ds` по умолчанию сохраняется в текущей рабочей директории в файле имя которого определяется значением поля `config['Dataset']['File']` в конфигурационном файле. 
+Вывод соответствует массиву класса [xarray.Dataset](http://xarray.pydata.org/en/stable/user-guide/data-structures.html) и после завершения работы переменная `ds` по умолчанию сохраняется в текущей рабочей директории в файле `dataset.nc`. Имя сохраняемого файла определяется переменной `config['Dataset']['File']`. 
 
 Для построения изображения поверхности можно воспользоваться минималистичным [скриптом из примеров](examples/plot_surface_img.py) 
 
