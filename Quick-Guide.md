@@ -81,6 +81,6 @@ s = surf(X(:,:,1), Y(:,:,1), elev(:,:,1));
 ```
 
 Результат выполнения будет одинаковым 
-![elev-img.png](examples/elev-img.png)
+[elev-img.png](examples/elev-img.png)
 
 
