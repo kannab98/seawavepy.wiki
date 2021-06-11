@@ -29,7 +29,8 @@ GridSize = [128, 128]
 Speed = 5
 # Smth other fields in Wind section
 ```
-
+# Примеры моделирования поверхности
+Для быстрой оценки всё ли работает как надо стоит использовать файл [example_surfaces.py](examples/example_surfaces.py)
 ```
 Coordinates:
   * x           (x) float64 -50.0 -49.21 -48.43 -47.64 ... 48.43 49.21 50.0
