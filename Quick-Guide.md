@@ -63,7 +63,7 @@ Y = srf["Y"].values
 fig, ax = plt.subplots()
 ax.contourf(X, Y, elev[0], levels=100)
 ```
-The output file has a universal structure and can be read not only by Python, but also by many other common scientific programs such as Matlab.
+The output file has a universal structure and can be read not only by Python, but also by many other common scientific programs such as Matlab. You can calculate the surface in Python and perform further calculations in Matlab.
 ```
 fig = figure(); ax = gca;
 hold on
