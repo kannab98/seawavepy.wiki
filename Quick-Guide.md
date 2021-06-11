@@ -5,13 +5,9 @@ Welcome to the SeaWavePy wiki!
 # Installation 
 
 # Configuration parameters of modeling
-
-Для настройки параметров моделирования используется файл [config.toml](https://github.com/kannab98/seawavepy/blob/master/seawave/config.toml)
-
-Скопируйте файл настроек в текущую рабочую директорию, чтобы изменять параметры моделирования по умолчанию. 
-
-### Change specific fields of config in Python scripts
-В скриптах параметры можно изменять с помощью синтаксиса библиотеки [toml](https://pypi.org/project/toml/)
+The file [config.toml](https://github.com/kannab98/seawavepy/blob/master/seawave/config.toml) is used to set the simulation parameters.
+Copy the settings file into the current working directory to change the default simulation parameters.
+In python-scripts parameters can be changed using the [toml](https://pypi.org/project/toml/) library syntax (https://pypi.org/project/toml/)
 ```
 # example-script.py
 from seawave import config
@@ -19,7 +15,7 @@ config['Surface']['GridSize'] = [128, 128]
 config['Wind']['Speed'] = 5
 # Smth other fields 
 ```
-Что аналогично изменению полей в основном конфигурационном файле 
+Which is similar to changing fields in the main config file
 ```
 # config.toml
 [Surface]
@@ -29,8 +25,8 @@ GridSize = [128, 128]
 Speed = 5
 # Smth other fields in Wind section
 ```
-# Примеры моделирования поверхности
-Для быстрой оценки всё ли работает как надо стоит использовать файл [example_surfaces.py](examples/example_surfaces.py). Результат его выполнения должен получиться приблизительно следующим:
+# Minimal startup example
+For a quick assessment of whether everything is working as it should, use the file [example_surfaces.py](examples/example_surfaces.py). The result of its execution should be something like this:
 ```
 >>> print(ds) 
 Coordinates:
@@ -50,9 +46,9 @@ Data variables:
     harmonics   (k, phi) float64 4.585e-18 2.747e-18 ... 7.313e-06 7.104e-06
     phases      (k, phi) float64 4.274 5.713 0.1794 3.494 ... 2.259 3.032 3.04
 ```
-Вывод соответствует массиву класса [xarray.Dataset](http://xarray.pydata.org/en/stable/user-guide/data-structures.html) и после завершения работы переменная `ds` по умолчанию сохраняется в текущей рабочей директории в файле `dataset.nc`. Имя сохраняемого файла определяется переменной `config['Dataset']['File']`. 
+The output corresponds to the array of the class [xarray.Dataset](http://xarray.pydata.org/en/stable/user-guide/data-structures.html) and after completion of the work the variable `ds` is saved by default in the current working directory in file `dataset.nc`. The name of the saved file is determined by the variable `config ['Dataset'] ['File']`.
 
-Для построения изображения поверхности можно воспользоваться минималистичным [скриптом из примеров](examples/plot_surface_img.py) 
+To plot an image of the surface you can use [the script from the examples](examples/plot_surface_img.py).
 
 ```
 import xarray as xr
@@ -67,7 +63,7 @@ Y = srf["Y"].values
 fig, ax = plt.subplots()
 ax.contourf(X, Y, elev[0], levels=100)
 ```
-Однако, полученный файл имеет универсальную структуру и может прочитаться не только питоном, но и многими другими распространенными научными программами такими как Матлаб
+The output file has a universal structure and can be read not only by Python, but also by many other common scientific programs such as Matlab.
 ```
 fig = figure(); ax = gca;
 hold on
@@ -80,7 +76,7 @@ elev = ncread(file, 'elevations');
 s = surf(X(:,:,1), Y(:,:,1), elev(:,:,1));
 ```
 
-Результат выполнения будет одинаковым 
+The execution result will be the same:
 
 ![elev-srf](https://github.com/kannab98/seawavepy/blob/master/examples/elev-img.png?raw=true "Example image of elevations of the sea surface")
 
