@@ -81,6 +81,7 @@ s = surf(X(:,:,1), Y(:,:,1), elev(:,:,1));
 ```
 
 Результат выполнения будет одинаковым 
+
 ![elev-srf](examples/elev-img.png "Example image of elevations of the sea surface")
 
 
