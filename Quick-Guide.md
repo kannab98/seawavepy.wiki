@@ -7,7 +7,7 @@ Welcome to the SeaWavePy wiki!
 # Configuration parameters of modeling
 The file [config.toml](https://github.com/kannab98/seawavepy/blob/master/seawave/config.toml) is used to set the simulation parameters.
 Copy the settings file into the current working directory to change the default simulation parameters.
-In python-scripts parameters can be changed using the [toml](https://pypi.org/project/toml/) library syntax (https://pypi.org/project/toml/)
+In python-scripts parameters can be changed using the [toml](https://pypi.org/project/toml/) library syntax.
 ```
 # example-script.py
 from seawave import config
